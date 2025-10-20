@@ -1,0 +1,409 @@
+:root {
+    /* 기본 색상을 초록색으로 통일하기 위해 primary-color 대신 secondary-color (초록색)를 주요 색상으로 사용합니다. */
+    --primary-color: #28a745; /* 초록색 (이전의 secondary-color를 primary로 활용) */
+    --secondary-color: #007bff; /* 기존 파란색 (여전히 보조적으로 존재) */
+    --background-color: #f8f9fa;
+    --card-background: #ffffff;
+    --text-color: #343a40;
+    --border-color: #e9ecef;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding-top: 60px; 
+}
+
+header {
+    background-color: var(--card-background);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    /* 이 속성이 <h1>과 <nav>를 양 끝으로 배치합니다. */
+    justify-content: space-between; 
+    align-items: center;
+    padding: 10px 0;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    /* Stockfolio 이름 초록색 */
+    color: var(--primary-color); 
+}
+
+/* ★★★ '새 계좌 추가' 버튼 오른쪽 상단 배치 및 색상 통일 ★★★ */
+header nav button#add-account-btn {
+    /* 초록색 계열로 변경 */
+    background-color: var(--primary-color); 
+    color: white;
+}
+header nav button#add-account-btn:hover {
+    background-color: #1e7e34; /* 더 진한 초록색 */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+main.container {
+    padding-top: 20px;
+    display: grid;
+    /* 3단 레이아웃을 위한 그리드 설정 */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 20px;
+}
+/* 데이터 관리 및 환율 카드는 전체 너비를 사용하도록 설정 */
+.data-management-card, .rate-card, .summary-card {
+    grid-column: 1 / -1;
+}
+
+/* 데이터 관리 카드 스타일 */
+.data-management-card {
+    text-align: center;
+}
+.data-actions {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* 카드 기본 스타일 */
+.card {
+    background-color: var(--card-background);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* 환율 카드 */
+.rate-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.rate-card h2 { margin-top: 0; font-size: 1.2rem; }
+#exchange-rate-display {
+    font-size: 1.5rem;
+    font-weight: 700;
+    /* 환율 표시 초록색 */
+    color: var(--primary-color);
+    margin: 10px 0;
+}
+.rate-input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+.rate-input-group input {
+    padding: 5px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    width: 80px;
+    text-align: right;
+}
+
+/* 통합 요약 카드 */
+.summary-card {
+    text-align: center;
+}
+.summary-card h2 {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin-top: 0;
+}
+.total-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    /* 총 자산 값 초록색 */
+    color: var(--primary-color);
+    margin-top: 15px;
+}
+
+/* 차트 탭 스타일 */
+.chart-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    /* 탭이 많아져서 flex-wrap을 적용합니다. */
+    flex-wrap: wrap; 
+}
+
+.tab-btn {
+    background-color: #f0f0f0;
+    color: var(--text-color);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.tab-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* 탭 버튼 활성화 색상 초록색으로 변경 */
+.tab-btn.active {
+    background-color: var(--primary-color); 
+    color: white;
+    font-weight: 700;
+}
+
+/* 차트 컨테이너 래퍼 및 높이 설정 */
+.chart-wrapper {
+    display: none; 
+    min-height: 250px; 
+}
+
+.chart-wrapper.active {
+    display: block; 
+}
+
+/* 통합 차트 높이 고정 */
+.summary-card .chart-container {
+    height: 300px;
+}
+
+/* 개별 계좌 차트 높이 고정 */
+.account-card .chart-container {
+    height: 250px;
+    margin-bottom: 15px;
+}
+
+/* 캔버스 자체의 스타일을 확실하게 설정하여 반응성을 보장 */
+canvas {
+    max-width: 100% !important; 
+    height: 100% !important;
+}
+
+/* 계좌 카드 */
+#accounts-container {
+    display: grid;
+    /* 1열로 배치 */
+    grid-template-columns: 1fr; 
+    gap: 20px;
+    grid-column: 1 / -1;
+}
+
+.account-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.account-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.account-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.account-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    /* 계좌 총액 초록색 */
+    color: var(--primary-color);
+    margin-right: 15px;
+}
+
+/* 버튼 스타일 */
+button {
+    cursor: pointer;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+/* action-btn도 초록색 계열로 변경하여 통일성을 높입니다. */
+.action-btn {
+    background-color: var(--primary-color); /* 배경을 초록색으로 */
+    color: white; /* 텍스트는 흰색으로 */
+    padding: 8px 12px; /* 데이터 관리 버튼 크기를 키움 */
+    font-size: 0.9rem;
+    margin-left: 5px;
+}
+.action-btn:hover {
+    background-color: #1e7e34; /* 호버 시 진한 초록색 */
+}
+
+/* 종목 목록 테이블 내의 action-btn은 회색 배경으로 유지하여 구분 */
+.item-list .action-btn {
+    background-color: #e9ecef; 
+    color: var(--text-color);
+    padding: 5px 10px; /* 테이블 버튼 크기 복원 */
+    font-size: 0.85rem;
+}
+.item-list .action-btn:hover {
+    background-color: #dee2e6;
+}
+
+
+/* 종목 테이블 */
+.item-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+.item-list th, .item-list td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.item-list th {
+    background-color: #f1f1f1;
+    font-weight: 600;
+}
+
+.item-list td:nth-child(2), .item-list td:nth-child(3) {
+    text-align: right;
+}
+
+/* 모달 스타일 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* 폼 요소 스타일 */
+#account-form input, #account-form button,
+#item-form input:not([type="hidden"]), #item-form button,
+#item-asset-class {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: 'Noto Sans KR', sans-serif;
+    box-sizing: border-box; 
+}
+
+/* 모달 내 버튼 초록색으로 변경 */
+#item-form button, #account-form button {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+#item-form button:hover, #account-form button:hover {
+    background-color: #1e7e34;
+}
+
+/* 인풋 그룹 */
+.input-with-select {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.input-with-select input {
+    flex-grow: 1;
+    margin-bottom: 0;
+}
+
+.input-with-select select {
+    width: 100px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    color: #999;
+    border-top: 1px solid var(--border-color);
+}
+
+/* 미디어 쿼리: 모바일 대응 */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    header nav {
+        margin-top: 10px;
+    }
+    #accounts-container {
+        grid-template-columns: 1fr;
+    }
+    .account-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .account-header div {
+        margin-top: 10px;
+    }
+    .account-value {
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+    .data-actions button {
+        flex-grow: 1;
+    }
+}
